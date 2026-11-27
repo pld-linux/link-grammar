@@ -9,12 +9,12 @@
 Summary:	Link Grammar - a syntactic parser of English
 Summary(pl.UTF-8):	Link Grammar - składniowy analizator języka angielskiego
 Name:		link-grammar
-Version:	5.12.3
-Release:	7
+Version:	5.13.2
+Release:	1
 License:	LGPL v2.1
 Group:		Libraries
-Source0:	http://www.nl.abisource.com/downloads/link-grammar/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	8550f72456a51d495ee020f9ece89411
+Source0:	https://www.gnucash.org/link-grammar/downloads/%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	751bd4ac014194dc102a4c939cc2bc73
 Patch0:		%{name}-modules.patch
 Patch1:		includes.patch
 URL:		http://www.link.cs.cmu.edu/link/
@@ -120,8 +120,8 @@ Wiązanie Pythona 3 do biblioteki link-grammar.
 
 %prep
 %setup -q
-%patch -P 0 -p1
-%patch -P 1 -p1
+%patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %{__libtoolize}
@@ -170,15 +170,15 @@ rm -rf $RPM_BUILD_ROOT
 %doc AUTHORS ChangeLog LICENSE MAINTAINERS NEWS README.md TODO
 %attr(755,root,root) %{_bindir}/link-generator
 %attr(755,root,root) %{_bindir}/link-parser
-%attr(755,root,root) %{_libdir}/liblink-grammar.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/liblink-grammar.so.5
+%{_libdir}/liblink-grammar.so.*.*.*
+%ghost %{_libdir}/liblink-grammar.so.5
 %{_datadir}/link-grammar
 %{_mandir}/man1/link-generator.1*
 %{_mandir}/man1/link-parser.1*
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/liblink-grammar.so
+%{_libdir}/liblink-grammar.so
 %{_libdir}/liblink-grammar.la
 %{_includedir}/link-grammar
 %{_pkgconfigdir}/link-grammar.pc
@@ -190,9 +190,9 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with java}
 %files -n java-link-grammar
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/liblink-grammar-java.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/liblink-grammar-java.so.5
-%attr(755,root,root) %{_libdir}/liblink-grammar-java.so
+%{_libdir}/liblink-grammar-java.so.*.*.*
+%ghost %{_libdir}/liblink-grammar-java.so.5
+%{_libdir}/liblink-grammar-java.so
 %{_javadir}/linkgrammar-%{version}.jar
 %{_javadir}/linkgrammar.jar
 %endif
